@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 pd.set_option("future.no_silent_downcasting", True)
-import PyPDF2
+import pypdf
 
 # Ordered list of date formats to try, paired with year_source hint
 DATE_FORMATS = [
@@ -65,7 +65,7 @@ _DATE_WORD_COUNTS = [3, 2, 4]
 def _extract_text(pdf_path: str) -> str:
     try:
         with open(pdf_path, "rb") as f:
-            reader = PyPDF2.PdfReader(f)
+            reader = pypdf.PdfReader(f)
             return "\n".join((page.extract_text() or "") for page in reader.pages[:4])
     except Exception:
         return ""

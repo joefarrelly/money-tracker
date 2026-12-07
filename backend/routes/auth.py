@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import RedirectResponse
-from jose import JWTError, jwt
+import jwt
 
 from auth import JWT_ALGORITHM, JWT_SECRET, create_token, get_current_user
 
@@ -37,7 +37,7 @@ def _verify_state(state: str) -> bool:
     try:
         jwt.decode(state, JWT_SECRET or "dev-insecure", algorithms=[JWT_ALGORITHM])
         return True
-    except JWTError:
+    except jwt.PyJWTError:
         return False
 
 
