@@ -7,7 +7,7 @@ Dates are in format '21 Feb' (no year) — year must be supplied or auto-detecte
 """
 
 import re
-import PyPDF2
+import pypdf
 import camelot
 import numpy as np
 import pandas as pd
@@ -36,7 +36,7 @@ def detect_year(pdf_path: str, filename: str = "") -> int:
 
     try:
         with open(pdf_path, "rb") as f:
-            reader = PyPDF2.PdfReader(f)
+            reader = pypdf.PdfReader(f)
             text = reader.pages[0].extract_text() if reader.pages else ""
             for pattern in year_patterns:
                 m = re.search(pattern, text, re.IGNORECASE)

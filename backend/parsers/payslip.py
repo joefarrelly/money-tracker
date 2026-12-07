@@ -358,12 +358,12 @@ def parse_payslip_with_template(filepath: str, template) -> dict:
     # Best-effort text extraction for date / NI number
     import re
 
-    import PyPDF2
+    import pypdf
 
     text = ""
     try:
         with open(filepath, "rb") as f:
-            reader = PyPDF2.PdfReader(f)
+            reader = pypdf.PdfReader(f)
             text = "\n".join((page.extract_text() or "") for page in reader.pages[:2])
     except Exception:
         pass

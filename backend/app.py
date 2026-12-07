@@ -85,7 +85,7 @@ class _ReadOnlyMiddleware(BaseHTTPMiddleware):
                 auth = request.headers.get("Authorization", "")
                 if auth.startswith("Bearer "):
                     try:
-                        from jose import jwt as _jwt
+                        import jwt as _jwt
 
                         payload = _jwt.decode(
                             auth[7:],
