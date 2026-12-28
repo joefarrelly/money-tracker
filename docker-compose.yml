@@ -7,7 +7,7 @@ services:
     command: sh -c "alembic upgrade head && uvicorn app:app --host 0.0.0.0 --port 5004"
     ports:
       - "5004:5004"
-    env_file: backend/.env
+    env_file: .env
     environment:
       - DATABASE_URL=postgresql+psycopg2://money_tracker:money_tracker@postgres:5432/money_tracker
     restart: on-failure

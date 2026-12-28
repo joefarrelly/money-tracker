@@ -53,7 +53,7 @@ Runs at `http://localhost:5173`.
 
 ### Email Import (optional)
 
-Add to `backend/.env`:
+Add to `.env` in the repo root:
 ```
 GMAIL_ADDRESS=you@gmail.com
 GMAIL_APP_PASSWORD=your-app-password

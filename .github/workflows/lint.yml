@@ -23,3 +23,13 @@ jobs:
         with:
           version-file: "backend/requirements.txt"
           args: "format --check"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Frontend lint, format and types
+        working-directory: frontend
+        run: npm ci && npm run lint && npm run format:check && npx tsc --noEmit

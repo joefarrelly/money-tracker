@@ -6,7 +6,7 @@ _raw_url = os.environ.get("DATABASE_URL")
 if not _raw_url:
     raise RuntimeError(
         "DATABASE_URL is not set. "
-        "Run via Docker ('docker compose up') or set DATABASE_URL in backend/.env."
+        "Run via Docker ('docker compose up') or set DATABASE_URL in .env."
     )
 
 DATABASE_URL = _raw_url
