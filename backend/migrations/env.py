@@ -18,7 +18,7 @@ target_metadata = Base.metadata
 _db_url = os.environ.get("DATABASE_URL")
 if not _db_url:
     raise RuntimeError(
-        "DATABASE_URL is not set. Run via Docker ('docker compose up') or set DATABASE_URL in backend/.env."
+        "DATABASE_URL is not set. Run via Docker ('docker compose up') or set DATABASE_URL in .env."
     )
 config.set_main_option("sqlalchemy.url", _db_url)
 

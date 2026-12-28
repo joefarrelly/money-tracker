@@ -24,7 +24,7 @@ Runs on `http://localhost:5004`. Builds the React frontend and serves it from Fa
 
 **Without Docker:**
 
-Requires a local PostgreSQL instance. Add `DATABASE_URL` to `backend/.env`:
+Requires a local PostgreSQL instance. Add `DATABASE_URL` to `.env` in the repo root:
 ```
 DATABASE_URL=postgresql+psycopg2://user:pass@localhost:5432/money_tracker
 ```
